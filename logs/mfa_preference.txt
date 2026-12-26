@@ -1,0 +1,10 @@
+## 追加の認証: コードなし
+InvalidParameterException: Missing required parameter SOFTWARE_TOKEN_MFA_CODE
+## 追加の認証: 間違ったコード
+CodeMismatchException: Invalid code received for user
+## TOTPをMFAとして有効にする: False
+no target: tokens
+target level 1: tokens
+## TOTPをMFAとして有効にする: True
+no target: SOFTWARE_TOKEN_MFA
+target level 1: SOFTWARE_TOKEN_MFA

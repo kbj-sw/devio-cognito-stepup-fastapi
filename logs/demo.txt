@@ -1,0 +1,16 @@
+## 1. パスワードだけでサインイン
+signin: acr=urn:cognito:loa:1 amr=['pwd'] auth_age=0s challenges=[]
+  GET /transactions -> 200 {'acr': 'urn:cognito:loa:1', 'transactions': [{'to': 'Sato', 'amount': 3000}]}
+  POST /transfers -> 401 {'detail': 'step-up required'}
+  WWW-Authenticate: Bearer error="insufficient_user_authentication", acr_values="urn:cognito:loa:4", max_age="300"
+## 2. 追加の認証
+step-up: acr=urn:cognito:loa:4 amr=['mfa', 'otp', 'pwd'] auth_age=0s challenges=["SELECT_CHALLENGE['SOFTWARE_TOKEN_MFA']"]
+  POST /transfers -> 200 {'acr': 'urn:cognito:loa:4', 'amr': ['mfa', 'otp', 'pwd'], 'to': 'Sato', 'amount': 1000}
+## 3. トークンの更新
+refresh: acr=urn:cognito:loa:4 amr=['mfa', 'otp', 'pwd'] auth_age=5s challenges=None
+## 4. 追加の認証が通らない場合
+already level 4: InvalidParameterException: Requested authentication level cannot be satisfied
+no factor for level 2: InvalidParameterException: Requested authentication level cannot be satisfied
+## 5. 時間の経過
+before: acr=urn:cognito:loa:4 amr=['mfa', 'otp', 'pwd'] auth_age=6s challenges=None
+max_age=3: acr=urn:cognito:loa:4 amr=['mfa', 'otp', 'pwd'] auth_age=0s challenges=["SELECT_CHALLENGE['PASSWORD_SRP', 'PASSWORD']", "SELECT_CHALLENGE['SOFTWARE_TOKEN_MFA']"]

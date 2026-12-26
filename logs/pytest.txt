@@ -1,0 +1,22 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.13.15, pytest-9.2.0, pluggy-1.7.0 -- /path/to/.cache/uv/builds-v0/.tmpFCaVXX/bin/python
+cachedir: .pytest_cache
+rootdir: /path/to/project
+configfile: pyproject.toml
+plugins: anyio-4.16.0
+collecting ... collected 12 items
+
+test_main.py::test_transfer_requires_level4[1-401] PASSED                [  8%]
+test_main.py::test_transfer_requires_level4[2-401] PASSED                [ 16%]
+test_main.py::test_transfer_requires_level4[3-401] PASSED                [ 25%]
+test_main.py::test_transfer_requires_level4[4-200] PASSED                [ 33%]
+test_main.py::test_password_only_can_list PASSED                         [ 41%]
+test_main.py::test_challenge_tells_required_level PASSED                 [ 50%]
+test_main.py::test_old_authentication_is_rejected PASSED                 [ 58%]
+test_main.py::test_invalid_token_is_rejected[id_token] PASSED            [ 66%]
+test_main.py::test_invalid_token_is_rejected[other_client] PASSED        [ 75%]
+test_main.py::test_invalid_token_is_rejected[unknown_acr] PASSED         [ 83%]
+test_main.py::test_invalid_token_is_rejected[expired] PASSED             [ 91%]
+test_main.py::test_other_key_is_rejected PASSED                          [100%]
+
+============================== 12 passed in 0.30s ==============================
